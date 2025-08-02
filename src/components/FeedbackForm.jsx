@@ -7,10 +7,10 @@ const FeedbackForm = ({onNewFeedback}) => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const response = await fetch('http://localhost:5000/api/feedback', {
+            const response = await fetch('https://feedback-backend-task-zyc3.onrender.com/api/feedback', {
                 method: 'POST',
                 headers: {'Content-type': 'application/json'},
-                body: JSON.stringify({author: text}),
+                body: JSON.stringify({author, text}),
             });
             const newFeedback = await response.json();
             onNewFeedback(newFeedback);
@@ -29,7 +29,7 @@ const FeedbackForm = ({onNewFeedback}) => {
         type='text'
         value={author}
         onChange={(e) => setAuthor(e.target.value)}
-        placeholder='Your name (Optional)'
+        placeholder='Your name'
         />
         <textarea 
         value={text}
@@ -37,7 +37,7 @@ const FeedbackForm = ({onNewFeedback}) => {
         placeholder='Your feedback'
         required
         />
-        <button type='submit'>Submit Feedback</button>
+        <button className='button' type='submit'>Submit Feedback</button>
         
     </form>
     </div>

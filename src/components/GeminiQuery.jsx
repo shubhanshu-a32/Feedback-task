@@ -10,7 +10,7 @@ const GeminiQuery = () => {
         setLoading(true);
         setAnswer('');
         try {
-            const response = await fetch('http://localhost:5000/api/gemini-query', {
+            const response = await fetch('https://feedback-backend-task-zyc3.onrender.com/api/gemini-query', {
                 method: 'POST',
                 headers: {'Content-type': 'application/json'},
                 body: JSON.stringify({prompt}),
